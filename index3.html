@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internal Employee Directory</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+    <div class="max-w-4xl mx-auto">
+        <header class="mb-8">
+            <h1 class="text-3xl font-extrabold text-gray-900 mb-2">👥 Corporate Directory</h1>
+            <p class="text-gray-600">Search and filter active team profiles.</p>
+        </header>
+
+        <div class="flex flex-col md:flex-row gap-4 mb-8">
+            <input id="search" type="text" placeholder="Search by name or title..." class="flex-1 bg-white px-4 py-2 border rounded-xl shadow-xs focus:outline-blue-500">
+            <select id="filter" class="bg-white px-4 py-2 border rounded-xl shadow-xs focus:outline-blue-500">
+                <option value="All">All Departments</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Design">Design</option>
+                <option value="Marketing">Marketing</option>
+            </select>
+        </div>
+
+        <div id="directoryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+
+    <script>
+        const employees = [
+            { name: "Alice Johnson", role: "Frontend Engineer", dept: "Engineering", email: "alice@company.com" },
+            { name: "Bob Smith", role: "UI/UX Designer", dept: "Design", email: "bob@company.com" },
+            { name: "Charlie Davis", role: "DevOps Engineer", dept: "Engineering", email: "charlie@company.com" },
+            { name: "Diana Prince", role: "Product Manager", dept: "Marketing", email: "diana@company.com" },
+            { name: "Ethan Hunt", role: "Security Specialist", dept: "Engineering", email: "ethan@company.com" }
+        ];
+
+        function render(data) {
+            const grid = document.getElementById('directoryGrid');
+            grid.innerHTML = data.map(e => `
+                <div class="bg-white p-6 rounded-2xl shadow-xs border border-gray-200 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wide bg-blue-100 text-blue-800 px-2 py-1 rounded-sm">${e.dept}</span>
+                        <h3 class="text-xl font-bold text-gray-800 mt-3">${e.name}</h3>
+                        <p class="text-gray-500 text-sm">${e.role}</p>
+                    </div>
+                    <div class="mt-4 border-t pt-3 text-xs text-gray-400 font-mono">${e.email}</div>
+                </div>
+            `).join('');
+        }
+
+        function filterData() {
+            const search = document.getElementById('search').value.toLowerCase();
+            const dept = document.getElementById('filter').value;
+            const filtered = employees.filter(e => {
+                const matchesSearch = e.name.toLowerCase().includes(search) || e.role.toLowerCase().includes(search);
+                const matchesDept = dept === 'All' || e.dept === dept;
+                return matchesSearch && matchesDept;
+            });
+            render(filtered);
+        }
+
+        document.getElementById('search').addEventListener('input', filterData);
+        document.getElementById('filter').addEventListener('change', filterData);
+        render(employees);
+    </script>
+</body>
+</html>
